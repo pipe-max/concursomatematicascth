@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "concurso-matematicas",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": ["serve", "/Users/disenografico/Desktop/Concurso de matemáticas 14", "-l", "8080", "--no-clipboard"],
+      "port": 8080
+    }
+  ]
+}
