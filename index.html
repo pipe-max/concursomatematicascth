@@ -634,17 +634,31 @@ async function cargarDatosGoogleSheets() {
         return;
     }
     
+    console.log('🔄 Cargando datos desde Google Sheets...');
+    
     try {
         const response = await fetch(GOOGLE_APPS_SCRIPT_URL);
+        
+        if (!response.ok) {
+            throw new Error(`HTTP error! status: ${response.status}`);
+        }
+        
         const datos = await response.json();
         
-        // Actualizar colegios con los datos del servidor
-        colegios = datos;
-        console.log('✅ Datos cargados desde Google Sheets correctamente');
-        console.log('Total de colegios:', Object.keys(colegios).length);
+        // Verificar que los datos tengan la estructura correcta
+        if (datos && typeof datos === 'object' && Object.keys(datos).length > 0) {
+            // Actualizar colegios con los datos del servidor
+            colegios = datos;
+            console.log('✅ Datos cargados desde Google Sheets correctamente');
+            console.log('Total de colegios:', Object.keys(colegios).length);
+            console.log('Colegios disponibles:', Object.keys(colegios).map(k => `${k}: ${colegios[k].nombre}`).join(', '));
+        } else {
+            throw new Error('Los datos recibidos están vacíos o tienen formato incorrecto');
+        }
     } catch (error) {
         console.error('❌ Error al cargar datos desde Google Sheets:', error);
-        console.log('Usando datos locales como respaldo');
+        console.log('📋 Usando datos locales como respaldo');
+        console.log('Total de colegios (local):', Object.keys(colegios).length);
     }
 }
 
@@ -656,34 +670,73 @@ window.addEventListener('DOMContentLoaded', () => {
 function buscarColegio() {
     const raw = document.getElementById('codigoInput').value.trim();
     const err = document.getElementById('errorMsg');
-    if (!raw) { err.textContent = "Por favor ingresa un código."; err.style.display = 'block'; return; }
+    
+    console.log('🔍 Buscando código:', raw);
+    
+    if (!raw) { 
+        err.textContent = "Por favor ingresa un código."; 
+        err.style.display = 'block'; 
+        return; 
+    }
+    
     // Normalizar: "1" → "01", "5" → "05", "14" → "14"
     const num = parseInt(raw, 10);
     const val = isNaN(num) ? raw : String(num).padStart(2, '0');
+    
+    console.log('🔍 Código normalizado:', val);
+    console.log('📚 Colegios disponibles:', Object.keys(colegios));
+    
     const col = colegios[val];
-    if (!col) { err.textContent = "Código no encontrado. Verifica e intenta de nuevo."; err.style.display = 'block'; return; }
+    
+    if (!col) { 
+        err.textContent = "Código no encontrado. Verifica e intenta de nuevo."; 
+        err.style.display = 'block'; 
+        console.log('❌ Colegio no encontrado para código:', val);
+        return; 
+    }
+    
+    console.log('✅ Colegio encontrado:', col.nombre);
+    console.log('📋 Niveles:', col.niveles);
+    
     err.style.display = 'none';
     document.getElementById('searchSection').style.display = 'none';
     const r = document.getElementById('resultsSection');
     r.style.display = 'block';
     document.getElementById('schoolName').textContent = col.nombre;
     document.getElementById('schoolBadge').textContent = "Código: " + val;
+    
     const g = document.getElementById('levelsGrid');
     g.innerHTML = '';
     let n = 0;
+    
     for (const [niv, parts] of Object.entries(col.niveles)) {
         n++;
-        if (parts.length === 0) continue; // Ocultar niveles sin participantes
+        console.log(`📊 Procesando ${niv}:`, parts.length, 'participantes');
+        
+        // Solo ocultar si el array existe y tiene longitud 0
+        if (Array.isArray(parts) && parts.length === 0) {
+            console.log(`⏭️ Saltando ${niv} (sin participantes)`);
+            continue;
+        }
+        
         const c = document.createElement('div');
         c.className = 'level-card lv' + n;
         let h = '';
-        parts.forEach((nm, i) => {
-            h += '<div class="p-item"><div class="p-num">' + (i+1) + '</div><span class="p-name">' + nm + '</span></div>';
-        });
-        if (!parts.length) h = '<p style="color:#999;font-style:italic;padding:8px 0">Sin participantes</p>';
+        
+        if (Array.isArray(parts) && parts.length > 0) {
+            parts.forEach((nm, i) => {
+                h += '<div class="p-item"><div class="p-num">' + (i+1) + '</div><span class="p-name">' + nm + '</span></div>';
+            });
+        } else {
+            h = '<p style="color:#999;font-style:italic;padding:8px 0">Sin participantes</p>';
+        }
+        
         c.innerHTML = '<div class="level-hdr"><span class="ico">' + (lvIcons[niv]||"\u{1F4D0}") + '</span>' + niv + '</div><div class="level-body">' + h + '</div>';
         g.appendChild(c);
+        console.log(`✅ ${niv} agregado al DOM`);
     }
+    
+    console.log('🎉 Búsqueda completada');
 }
 
 function volver() {
