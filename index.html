@@ -432,12 +432,12 @@
 </div>
 
 <script>
-// URL de Google Sheets (debes reemplazar con tu URL)
-// Instrucciones: 1. Abre tu Google Sheet
-//                2. Archivo > Compartir > Publicar en la web
-//                3. Selecciona "Toda la hoja" y formato "CSV"
+// URL del Google Apps Script (debes reemplazar con tu URL)
+// Instrucciones: 1. En tu Google Sheet, ve a Extensiones > Apps Script
+//                2. Copia el código del archivo Google_Apps_Script.js
+//                3. Implementa como aplicación web
 //                4. Copia la URL aquí
-const GOOGLE_SHEET_URL = 'TU_URL_AQUI';
+const GOOGLE_APPS_SCRIPT_URL = 'TU_URL_AQUI';
 
 let colegios = {
     "01": {
@@ -624,52 +624,23 @@ let colegios = {
 
 const lvIcons = { "Nivel 1": "\u{1F331}", "Nivel 2": "\u2B50", "Nivel 3": "\u{1F525}", "Nivel 4": "\u{1F3C6}" };
 
-// Función para cargar datos desde Google Sheets
+// Función para cargar datos desde Google Apps Script
 async function cargarDatosGoogleSheets() {
-    if (GOOGLE_SHEET_URL === 'TU_URL_AQUI') {
-        console.log('Usando datos locales. Configure GOOGLE_SHEET_URL para usar Google Sheets.');
+    if (GOOGLE_APPS_SCRIPT_URL === 'TU_URL_AQUI') {
+        console.log('Usando datos locales. Configure GOOGLE_APPS_SCRIPT_URL para conectar con Google Sheets.');
         return;
     }
     
     try {
-        const response = await fetch(GOOGLE_SHEET_URL);
-        const csvText = await response.text();
-        const rows = csvText.split('\n').slice(1); // Omitir encabezado
+        const response = await fetch(GOOGLE_APPS_SCRIPT_URL);
+        const datos = await response.json();
         
-        // Reiniciar objeto colegios
-        const nuevosColegios = {};
-        
-        rows.forEach(row => {
-            if (!row.trim()) return;
-            const cols = row.split(',');
-            const codigo = cols[0]?.trim();
-            const nombreColegio = cols[1]?.trim();
-            const nivel = cols[2]?.trim();
-            const participante = cols[3]?.trim();
-            
-            if (!codigo || !nombreColegio || !nivel || !participante) return;
-            
-            if (!nuevosColegios[codigo]) {
-                nuevosColegios[codigo] = {
-                    nombre: nombreColegio,
-                    niveles: {
-                        "Nivel 1": [],
-                        "Nivel 2": [],
-                        "Nivel 3": [],
-                        "Nivel 4": []
-                    }
-                };
-            }
-            
-            if (nuevosColegios[codigo].niveles[nivel]) {
-                nuevosColegios[codigo].niveles[nivel].push(participante);
-            }
-        });
-        
-        colegios = nuevosColegios;
-        console.log('Datos cargados desde Google Sheets correctamente');
+        // Actualizar colegios con los datos del servidor
+        colegios = datos;
+        console.log('✅ Datos cargados desde Google Sheets correctamente');
+        console.log('Total de colegios:', Object.keys(colegios).length);
     } catch (error) {
-        console.error('Error al cargar datos desde Google Sheets:', error);
+        console.error('❌ Error al cargar datos desde Google Sheets:', error);
         console.log('Usando datos locales como respaldo');
     }
 }
