@@ -76,30 +76,42 @@ function doGet(e) {
   
   // Procesar cada nivel (4 bloques de 4 columnas cada uno)
   const niveles = [
-    {nombre: 'Nivel 1', colInicio: 0, colNombre: 1, colApellidos: 2, colColegio: 3}, // A-D (índice 0-3)
-    {nombre: 'Nivel 2', colInicio: 4, colNombre: 5, colApellidos: 6, colColegio: 7}, // E-H (índice 4-7)
-    {nombre: 'Nivel 3', colInicio: 8, colNombre: 9, colApellidos: 10, colColegio: 11}, // I-L (índice 8-11)
-    {nombre: 'Nivel 4', colInicio: 12, colNombre: 13, colApellidos: 14, colColegio: 15}  // M-P (índice 12-15)
+    {nombre: 'Nivel 1', colNumero: 0, colNombre: 1, colApellidos: 2, colColegio: 3}, // A-D (índice 0-3)
+    {nombre: 'Nivel 2', colNumero: 4, colNombre: 5, colApellidos: 6, colColegio: 7}, // E-H (índice 4-7)
+    {nombre: 'Nivel 3', colNumero: 8, colNombre: 9, colApellidos: 10, colColegio: 11}, // I-L (índice 8-11)
+    {nombre: 'Nivel 4', colNumero: 12, colNombre: 13, colApellidos: 14, colColegio: 15}  // M-P (índice 12-15)
   ];
   
   // Empezar desde la fila 2 (índice 1) para saltar encabezados
   for (let i = 1; i < data.length; i++) {
     const row = data[i];
     
+    // Verificar si la fila está completamente vacía
+    if (!row || row.every(cell => !cell)) continue;
+    
     // Procesar cada nivel
     niveles.forEach(nivelConfig => {
+      const numero = row[nivelConfig.colNumero];
       const nombre = row[nivelConfig.colNombre];
       const apellidos = row[nivelConfig.colApellidos];
       const colegio = row[nivelConfig.colColegio];
       
-      // Validar que tengamos datos
+      // Validar que tengamos al menos nombre, apellidos y colegio
       if (!nombre || !apellidos || !colegio) return;
       
+      // Convertir a string y limpiar espacios
+      const nombreStr = String(nombre).trim();
+      const apellidosStr = String(apellidos).trim();
+      const colegioStr = String(colegio).trim();
+      
+      // Si después de limpiar están vacíos, saltar
+      if (!nombreStr || !apellidosStr || !colegioStr) return;
+      
       // Encontrar el nombre correcto del colegio
-      const colegioNormalizado = encontrarNombreColegio(colegio);
+      const colegioNormalizado = encontrarNombreColegio(colegioStr);
       
       // Crear nombre completo
-      const nombreCompleto = `${nombre} ${apellidos}`.trim();
+      const nombreCompleto = `${nombreStr} ${apellidosStr}`.trim();
       
       // Si el colegio no existe en nuestro objeto, crearlo
       if (!colegiosPorNombre[colegioNormalizado]) {
@@ -115,9 +127,7 @@ function doGet(e) {
       }
       
       // Agregar el participante al nivel correspondiente
-      if (colegiosPorNombre[colegioNormalizado].niveles[nivelConfig.nombre]) {
-        colegiosPorNombre[colegioNormalizado].niveles[nivelConfig.nombre].push(nombreCompleto);
-      }
+      colegiosPorNombre[colegioNormalizado].niveles[nivelConfig.nombre].push(nombreCompleto);
     });
   }
   
