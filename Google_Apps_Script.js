@@ -33,6 +33,7 @@ function doGet(e) {
   // Crear mapa de códigos: {nombreColegio: codigo}
   const codigosData = codigosSheet.getDataRange().getValues();
   const mapaCodigos = {};
+  const mapaColegiosNormalizados = {}; // Para manejar variaciones en nombres
   
   // Empezar desde fila 2 (índice 1) para saltar encabezado
   for (let i = 1; i < codigosData.length; i++) {
@@ -40,8 +41,31 @@ function doGet(e) {
     const nombreColegio = codigosData[i][1]; // Columna B
     
     if (codigo && nombreColegio) {
-      mapaCodigos[nombreColegio.trim()] = String(codigo).trim();
+      const nombreTrim = String(nombreColegio).trim();
+      const nombreNormalizado = nombreTrim.toLowerCase().replace(/\s+/g, ' ');
+      
+      mapaCodigos[nombreTrim] = String(codigo).trim();
+      mapaColegiosNormalizados[nombreNormalizado] = nombreTrim;
     }
+  }
+  
+  // Función auxiliar para encontrar el nombre correcto del colegio
+  function encontrarNombreColegio(nombreInput) {
+    const nombreTrim = String(nombreInput).trim();
+    
+    // Primero intentar búsqueda exacta
+    if (mapaCodigos[nombreTrim]) {
+      return nombreTrim;
+    }
+    
+    // Intentar búsqueda normalizada (sin importar espacios extra o mayúsculas)
+    const nombreNormalizado = nombreTrim.toLowerCase().replace(/\s+/g, ' ');
+    if (mapaColegiosNormalizados[nombreNormalizado]) {
+      return mapaColegiosNormalizados[nombreNormalizado];
+    }
+    
+    // Si no se encuentra, devolver el nombre original
+    return nombreTrim;
   }
   
   // Leer datos de estudiantes
@@ -71,15 +95,16 @@ function doGet(e) {
       // Validar que tengamos datos
       if (!nombre || !apellidos || !colegio) return;
       
-      const colegioTrim = colegio.trim();
+      // Encontrar el nombre correcto del colegio
+      const colegioNormalizado = encontrarNombreColegio(colegio);
       
       // Crear nombre completo
       const nombreCompleto = `${nombre} ${apellidos}`.trim();
       
       // Si el colegio no existe en nuestro objeto, crearlo
-      if (!colegiosPorNombre[colegioTrim]) {
-        colegiosPorNombre[colegioTrim] = {
-          nombre: colegioTrim,
+      if (!colegiosPorNombre[colegioNormalizado]) {
+        colegiosPorNombre[colegioNormalizado] = {
+          nombre: colegioNormalizado,
           niveles: {
             "Nivel 1": [],
             "Nivel 2": [],
@@ -90,8 +115,8 @@ function doGet(e) {
       }
       
       // Agregar el participante al nivel correspondiente
-      if (colegiosPorNombre[colegioTrim].niveles[nivelConfig.nombre]) {
-        colegiosPorNombre[colegioTrim].niveles[nivelConfig.nombre].push(nombreCompleto);
+      if (colegiosPorNombre[colegioNormalizado].niveles[nivelConfig.nombre]) {
+        colegiosPorNombre[colegioNormalizado].niveles[nivelConfig.nombre].push(nombreCompleto);
       }
     });
   }
