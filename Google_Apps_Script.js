@@ -1,63 +1,69 @@
 /**
  * Google Apps Script para el 14° Concurso de Matemáticas
+ * Adaptado para la estructura de ClasifiCados semifinal Emmy 2025
  * 
- * INSTRUCCIONES:
- * 1. En tu Google Sheet, ve a: Extensiones > Apps Script
- * 2. Borra todo el código que aparece
- * 3. Copia y pega TODO este código
- * 4. Haz clic en "Guardar proyecto" (icono de diskette)
- * 5. Haz clic en "Implementar" > "Nueva implementación"
- * 6. En "Tipo", selecciona "Aplicación web"
- * 7. En "Ejecutar como": selecciona tu cuenta
- * 8. En "Quién tiene acceso": selecciona "Cualquier usuario"
- * 9. Haz clic en "Implementar"
- * 10. Copia la URL que te da (la URL de la aplicación web)
- * 11. Esa URL es la que vas a usar en el archivo index.html
+ * ESTRUCTURA ESPERADA:
+ * - Columnas A-D: Nivel 1 (Número, Nombre, Apellidos, Institución)
+ * - Columnas E-H: Nivel 2 (Número, Nombre, Apellidos, Institución)
+ * - Columnas I-L: Nivel 3 (Número, Nombre, Apellidos, Institución)
+ * - Columnas M-P: Nivel 4 (Número, Nombre, Apellidos, Institución)
  */
 
 function doGet(e) {
-  const sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+  const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName('Sheet1');
+  if (!sheet) {
+    return ContentService
+      .createTextOutput(JSON.stringify({error: 'No se encontró la hoja Sheet1'}))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+  
   const data = sheet.getDataRange().getValues();
   
   // Objeto para almacenar los colegios organizados
   const colegios = {};
   
-  // Recorrer las filas (empezar desde la fila 2 para saltar encabezados)
+  // Procesar cada nivel (4 bloques de 4 columnas cada uno)
+  const niveles = [
+    {nombre: 'Nivel 1', colInicio: 1, colNombre: 1, colApellidos: 2, colColegio: 3}, // A-D (índice 0-3)
+    {nombre: 'Nivel 2', colInicio: 5, colNombre: 5, colApellidos: 6, colColegio: 7}, // E-H (índice 4-7)
+    {nombre: 'Nivel 3', colInicio: 9, colNombre: 9, colApellidos: 10, colColegio: 11}, // I-L (índice 8-11)
+    {nombre: 'Nivel 4', colInicio: 13, colNombre: 13, colApellidos: 14, colColegio: 15}  // M-P (índice 12-15)
+  ];
+  
+  // Empezar desde la fila 2 (índice 1) para saltar encabezados
   for (let i = 1; i < data.length; i++) {
     const row = data[i];
     
-    // Extraer datos de las columnas
-    const nivel = row[0]; // Columna A: Nivel (1, 2, 3, 4)
-    const nombre = row[1]; // Columna B: Nombre
-    const apellidos = row[2]; // Columna C: Apellidos
-    const colegio = row[3]; // Columna D: Institución educativa
-    
-    // Validar que tengamos datos
-    if (!nivel || !nombre || !apellidos || !colegio) continue;
-    
-    // Crear nombre completo
-    const nombreCompleto = `${nombre} ${apellidos}`.trim();
-    
-    // Normalizar nivel
-    const nivelTexto = `Nivel ${nivel}`;
-    
-    // Si el colegio no existe en nuestro objeto, crearlo
-    if (!colegios[colegio]) {
-      colegios[colegio] = {
-        nombre: colegio,
-        niveles: {
-          "Nivel 1": [],
-          "Nivel 2": [],
-          "Nivel 3": [],
-          "Nivel 4": []
-        }
-      };
-    }
-    
-    // Agregar el participante al nivel correspondiente
-    if (colegios[colegio].niveles[nivelTexto]) {
-      colegios[colegio].niveles[nivelTexto].push(nombreCompleto);
-    }
+    // Procesar cada nivel
+    niveles.forEach(nivelConfig => {
+      const nombre = row[nivelConfig.colNombre];
+      const apellidos = row[nivelConfig.colApellidos];
+      const colegio = row[nivelConfig.colColegio];
+      
+      // Validar que tengamos datos
+      if (!nombre || !apellidos || !colegio) return;
+      
+      // Crear nombre completo
+      const nombreCompleto = `${nombre} ${apellidos}`.trim();
+      
+      // Si el colegio no existe en nuestro objeto, crearlo
+      if (!colegios[colegio]) {
+        colegios[colegio] = {
+          nombre: colegio,
+          niveles: {
+            "Nivel 1": [],
+            "Nivel 2": [],
+            "Nivel 3": [],
+            "Nivel 4": []
+          }
+        };
+      }
+      
+      // Agregar el participante al nivel correspondiente
+      if (colegios[colegio].niveles[nivelConfig.nombre]) {
+        colegios[colegio].niveles[nivelConfig.nombre].push(nombreCompleto);
+      }
+    });
   }
   
   // Crear códigos para los colegios (01, 02, 03, etc.)
