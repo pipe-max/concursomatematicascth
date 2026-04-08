@@ -2,32 +2,60 @@
  * Google Apps Script para el 14° Concurso de Matemáticas
  * Adaptado para la estructura de ClasifiCados semifinal Emmy 2025
  * 
- * ESTRUCTURA ESPERADA:
- * - Columnas A-D: Nivel 1 (Número, Nombre, Apellidos, Institución)
- * - Columnas E-H: Nivel 2 (Número, Nombre, Apellidos, Institución)
- * - Columnas I-L: Nivel 3 (Número, Nombre, Apellidos, Institución)
- * - Columnas M-P: Nivel 4 (Número, Nombre, Apellidos, Institución)
+ * ESTRUCTURA:
+ * - Pestaña "Códigos": Columna A (Código), Columna B (Colegio)
+ * - Pestaña "Sheet1": 
+ *   - Columnas A-D: Nivel 1 (Número, Nombre, Apellidos, Institución)
+ *   - Columnas E-H: Nivel 2 (Número, Nombre, Apellidos, Institución)
+ *   - Columnas I-L: Nivel 3 (Número, Nombre, Apellidos, Institución)
+ *   - Columnas M-P: Nivel 4 (Número, Nombre, Apellidos, Institución)
  */
 
 function doGet(e) {
-  const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName('Sheet1');
-  if (!sheet) {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  
+  // Leer la pestaña de Códigos
+  const codigosSheet = ss.getSheetByName('Códigos');
+  if (!codigosSheet) {
     return ContentService
-      .createTextOutput(JSON.stringify({error: 'No se encontró la hoja Sheet1'}))
+      .createTextOutput(JSON.stringify({error: 'No se encontró la pestaña Códigos'}))
       .setMimeType(ContentService.MimeType.JSON);
   }
   
-  const data = sheet.getDataRange().getValues();
+  // Leer la pestaña de datos (Sheet1)
+  const dataSheet = ss.getSheetByName('Sheet1');
+  if (!dataSheet) {
+    return ContentService
+      .createTextOutput(JSON.stringify({error: 'No se encontró la pestaña Sheet1'}))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+  
+  // Crear mapa de códigos: {nombreColegio: codigo}
+  const codigosData = codigosSheet.getDataRange().getValues();
+  const mapaCodigos = {};
+  
+  // Empezar desde fila 2 (índice 1) para saltar encabezado
+  for (let i = 1; i < codigosData.length; i++) {
+    const codigo = codigosData[i][0]; // Columna A
+    const nombreColegio = codigosData[i][1]; // Columna B
+    
+    if (codigo && nombreColegio) {
+      mapaCodigos[nombreColegio.trim()] = String(codigo).trim();
+    }
+  }
+  
+  // Leer datos de estudiantes
+  const data = dataSheet.getDataRange().getValues();
   
   // Objeto para almacenar los colegios organizados
-  const colegios = {};
+  const colegiosPorNombre = {};
   
   // Procesar cada nivel (4 bloques de 4 columnas cada uno)
   const niveles = [
-    {nombre: 'Nivel 1', colInicio: 1, colNombre: 1, colApellidos: 2, colColegio: 3}, // A-D (índice 0-3)
-    {nombre: 'Nivel 2', colInicio: 5, colNombre: 5, colApellidos: 6, colColegio: 7}, // E-H (índice 4-7)
-    {nombre: 'Nivel 3', colInicio: 9, colNombre: 9, colApellidos: 10, colColegio: 11}, // I-L (índice 8-11)
-    {nombre: 'Nivel 4', colInicio: 13, colNombre: 13, colApellidos: 14, colColegio: 15}  // M-P (índice 12-15)
+    {nombre: 'Nivel 1', colInicio: 0, colNombre: 1, colApellidos: 2, colColegio: 3}, // A-D (índice 0-3)
+    {nombre: 'Nivel 2', colInicio: 4, colNombre: 5, colApellidos: 6, colColegio: 7}, // E-H (índice 4-7)
+    {nombre: 'Nivel 3', colInicio: 8, colNombre: 9, colApellidos: 10, colColegio: 11}, // I-L (índice 8-11)
+    {nombre: 'Nivel 4', colInicio: 12, colNombre: 13, colApellidos: 14, colColegio: 15}  // M-P (índice 12-15)
   ];
   
   // Empezar desde la fila 2 (índice 1) para saltar encabezados
@@ -43,13 +71,15 @@ function doGet(e) {
       // Validar que tengamos datos
       if (!nombre || !apellidos || !colegio) return;
       
+      const colegioTrim = colegio.trim();
+      
       // Crear nombre completo
       const nombreCompleto = `${nombre} ${apellidos}`.trim();
       
       // Si el colegio no existe en nuestro objeto, crearlo
-      if (!colegios[colegio]) {
-        colegios[colegio] = {
-          nombre: colegio,
+      if (!colegiosPorNombre[colegioTrim]) {
+        colegiosPorNombre[colegioTrim] = {
+          nombre: colegioTrim,
           niveles: {
             "Nivel 1": [],
             "Nivel 2": [],
@@ -60,23 +90,24 @@ function doGet(e) {
       }
       
       // Agregar el participante al nivel correspondiente
-      if (colegios[colegio].niveles[nivelConfig.nombre]) {
-        colegios[colegio].niveles[nivelConfig.nombre].push(nombreCompleto);
+      if (colegiosPorNombre[colegioTrim].niveles[nivelConfig.nombre]) {
+        colegiosPorNombre[colegioTrim].niveles[nivelConfig.nombre].push(nombreCompleto);
       }
     });
   }
   
-  // Crear códigos para los colegios (01, 02, 03, etc.)
+  // Crear objeto final usando los códigos de la pestaña Códigos
   const colegiosConCodigo = {};
-  let codigo = 1;
   
-  // Ordenar colegios alfabéticamente
-  const nombresColegios = Object.keys(colegios).sort();
-  
-  nombresColegios.forEach(nombreColegio => {
-    const codigoFormateado = String(codigo).padStart(2, '0');
-    colegiosConCodigo[codigoFormateado] = colegios[nombreColegio];
-    codigo++;
+  Object.keys(colegiosPorNombre).forEach(nombreColegio => {
+    const codigo = mapaCodigos[nombreColegio];
+    
+    if (codigo) {
+      colegiosConCodigo[codigo] = colegiosPorNombre[nombreColegio];
+    } else {
+      // Si no se encuentra el código, usar el nombre como clave (fallback)
+      colegiosConCodigo[nombreColegio] = colegiosPorNombre[nombreColegio];
+    }
   });
   
   // Devolver JSON
