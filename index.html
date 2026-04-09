@@ -12,20 +12,176 @@
             font-family: 'Nunito', sans-serif;
             min-height: 100vh;
             overflow-x: hidden;
-            background: linear-gradient(135deg, #f5f6fa 0%, #dcdde1 50%, #c8c9cd 100%);
+            background: linear-gradient(135deg, #e8eaf6 0%, #c5cae9 50%, #9fa8da 100%);
+            position: relative;
+        }
+        
+        /* Patrón de fondo matemático */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.03;
+            background-image: 
+                repeating-linear-gradient(45deg, transparent, transparent 35px, rgba(26, 58, 107, 0.5) 35px, rgba(26, 58, 107, 0.5) 36px),
+                repeating-linear-gradient(-45deg, transparent, transparent 35px, rgba(26, 58, 107, 0.5) 35px, rgba(26, 58, 107, 0.5) 36px);
+            z-index: 0;
+            pointer-events: none;
         }
 
-        /* ── Triángulos decorativos de fondo ── */
+        /* ── Formas geométricas decorativas animadas de fondo ── */
+        .bg-shape {
+            position: fixed;
+            opacity: 0.08;
+            z-index: 0;
+            filter: blur(1px);
+        }
+        
+        /* Triángulos */
         .bg-tri {
             position: fixed;
-            opacity: 0.06;
+            opacity: 0.08;
             z-index: 0;
+            filter: blur(1px);
             width: 0; height: 0;
+            animation: floatShape 20s ease-in-out infinite;
         }
-        .bg-tri.t1 { top: 3%; left: 8%; border-left: 80px solid transparent; border-right: 80px solid transparent; border-bottom: 140px solid #1a3a6b; }
-        .bg-tri.t2 { top: 12%; right: 12%; border-left: 55px solid transparent; border-right: 55px solid transparent; border-bottom: 95px solid #2b7cba; opacity: 0.04; }
-        .bg-tri.t3 { bottom: 18%; left: 15%; border-left: 60px solid transparent; border-right: 60px solid transparent; border-bottom: 105px solid #c4a835; opacity: 0.05; }
-        .bg-tri.t4 { bottom: 8%; right: 10%; border-left: 45px solid transparent; border-right: 45px solid transparent; border-bottom: 75px solid #d64b8a; opacity: 0.04; }
+        @keyframes floatShape {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-25px) rotate(8deg); }
+        }
+        .bg-tri.t1 { 
+            top: 3%; left: 8%; 
+            border-left: 80px solid transparent; 
+            border-right: 80px solid transparent; 
+            border-bottom: 140px solid #3949ab; 
+            animation-delay: 0s;
+        }
+        .bg-tri.t2 { 
+            top: 12%; right: 12%; 
+            border-left: 55px solid transparent; 
+            border-right: 55px solid transparent; 
+            border-bottom: 95px solid #5e35b1; 
+            opacity: 0.06;
+            animation-delay: 2s;
+        }
+        .bg-tri.t3 { 
+            bottom: 18%; left: 15%; 
+            border-left: 60px solid transparent; 
+            border-right: 60px solid transparent; 
+            border-bottom: 105px solid #1e88e5; 
+            opacity: 0.07;
+            animation-delay: 4s;
+        }
+        .bg-tri.t4 { 
+            bottom: 8%; right: 10%; 
+            border-left: 45px solid transparent; 
+            border-right: 45px solid transparent; 
+            border-bottom: 75px solid #7e57c2; 
+            opacity: 0.06;
+            animation-delay: 6s;
+        }
+        
+        /* Círculos */
+        .bg-circle {
+            border-radius: 50%;
+            animation: floatCircle 18s ease-in-out infinite;
+        }
+        @keyframes floatCircle {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(15px, -20px) scale(1.1); }
+            66% { transform: translate(-10px, 15px) scale(0.95); }
+        }
+        .bg-circle.c1 {
+            top: 25%; right: 8%;
+            width: 70px; height: 70px;
+            background: #f9a825;
+            opacity: 0.07;
+            animation-delay: 1s;
+        }
+        .bg-circle.c2 {
+            bottom: 30%; left: 10%;
+            width: 50px; height: 50px;
+            background: #43a047;
+            opacity: 0.06;
+            animation-delay: 3s;
+        }
+        .bg-circle.c3 {
+            top: 45%; left: 5%;
+            width: 40px; height: 40px;
+            background: #ff6b35;
+            opacity: 0.08;
+            animation-delay: 5s;
+        }
+        
+        /* Cuadrados */
+        .bg-square {
+            animation: rotateSquare 25s linear infinite;
+        }
+        @keyframes rotateSquare {
+            0% { transform: rotate(0deg) translateY(0); }
+            50% { transform: rotate(180deg) translateY(-15px); }
+            100% { transform: rotate(360deg) translateY(0); }
+        }
+        .bg-square.s1 {
+            top: 60%; right: 15%;
+            width: 55px; height: 55px;
+            background: transparent;
+            border: 3px solid #1e88e5;
+            opacity: 0.07;
+            animation-delay: 2s;
+        }
+        .bg-square.s2 {
+            top: 35%; left: 20%;
+            width: 45px; height: 45px;
+            background: transparent;
+            border: 3px solid #5e35b1;
+            opacity: 0.06;
+            animation-delay: 4s;
+        }
+        
+        /* Hexágonos */
+        .bg-hex {
+            width: 60px;
+            height: 34.64px;
+            background: #7e57c2;
+            position: relative;
+            animation: floatHex 22s ease-in-out infinite;
+            opacity: 0.06;
+        }
+        .bg-hex:before,
+        .bg-hex:after {
+            content: "";
+            position: absolute;
+            width: 0;
+            border-left: 30px solid transparent;
+            border-right: 30px solid transparent;
+        }
+        .bg-hex:before {
+            bottom: 100%;
+            border-bottom: 17.32px solid #7e57c2;
+        }
+        .bg-hex:after {
+            top: 100%;
+            width: 0;
+            border-top: 17.32px solid #7e57c2;
+        }
+        @keyframes floatHex {
+            0%, 100% { transform: translateX(0) rotate(0deg); }
+            50% { transform: translateX(20px) rotate(15deg); }
+        }
+        .bg-hex.h1 {
+            top: 15%; right: 25%;
+            animation-delay: 3.5s;
+        }
+        .bg-hex.h2 {
+            bottom: 25%; right: 5%;
+            animation-delay: 6s;
+            opacity: 0.07;
+        }
 
         /* ── Layout principal ── */
         .page {
@@ -42,12 +198,28 @@
         /* ── Logo colegio centrado arriba de los logos ── */
         .logo-colegio {
             text-align: center;
-            margin-bottom: 18px;
+            margin-bottom: 25px;
             width: 100%;
+            animation: fadeInDown 0.8s ease-out;
         }
         .logo-colegio img {
-            height: 150px;
-            filter: drop-shadow(0 2px 8px rgba(0,0,0,0.1));
+            height: 170px;
+            filter: drop-shadow(0 6px 20px rgba(57, 73, 171, 0.3));
+            transition: transform 0.3s ease;
+        }
+        .logo-colegio img:hover {
+            transform: scale(1.08);
+        }
+        
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
 
         /* ═══════════════════════════════
@@ -69,100 +241,178 @@
             justify-content: center;
             gap: 20px;
             width: 100%;
+            max-width: 750px;
+            animation: fadeInUp 1s ease-out 0.2s both;
         }
-        .logos-row .logo-concurso,
-        .logos-row .emmy {
-            flex: 0 1 auto;
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
         .logos-row .logo-concurso img {
-            max-height: 280px;
-            max-width: 100%;
+            height: 260px;
             width: auto;
-            height: auto;
-            filter: drop-shadow(0 4px 12px rgba(0,0,0,0.12));
+            filter: drop-shadow(0 8px 24px rgba(57, 73, 171, 0.2));
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .logos-row .logo-concurso img:hover {
+            transform: translateY(-5px) scale(1.03);
+            filter: drop-shadow(0 12px 32px rgba(57, 73, 171, 0.3));
         }
         .logos-row .emmy img {
-            max-height: 250px;
-            max-width: 100%;
+            height: 230px;
             width: auto;
-            height: auto;
-            filter: drop-shadow(0 4px 12px rgba(0,0,0,0.15));
-            border-radius: 14px;
+            filter: drop-shadow(0 8px 24px rgba(94, 53, 177, 0.25));
+            border-radius: 16px;
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .logos-row .emmy img:hover {
+            transform: translateY(-5px) scale(1.03) rotate(2deg);
+            filter: drop-shadow(0 12px 32px rgba(94, 53, 177, 0.35));
         }
 
         /* Texto + input */
         .info-panel {
             text-align: center;
+            animation: fadeInUp 1.2s ease-out 0.4s both;
         }
         .greeting {
             font-family: 'Fredoka One', cursive;
-            font-size: 2.6rem;
-            color: #d4a017;
-            margin-bottom: 8px;
+            font-size: 2.8rem;
+            background: linear-gradient(135deg, #f9a825 0%, #ff6b35 50%, #d4a017 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 16px;
+            text-shadow: 0 4px 8px rgba(249, 168, 37, 0.2);
+            animation: gradientShift 3s ease infinite;
+            line-height: 1.2;
+        }
+        @keyframes gradientShift {
+            0%, 100% { filter: hue-rotate(0deg); }
+            50% { filter: hue-rotate(10deg); }
         }
         .description {
-            font-size: 1.05rem;
-            color: #333;
-            line-height: 1.6;
-            margin-bottom: 22px;
-            max-width: 500px;
+            font-size: 1.1rem;
+            color: #37474f;
+            line-height: 1.7;
+            margin-bottom: 28px;
+            max-width: 520px;
             margin-left: auto;
             margin-right: auto;
+            font-weight: 500;
         }
-        .description strong { color: #1a3a6b; }
+        .description strong { 
+            color: #1a237e; 
+            font-weight: 700;
+            background: linear-gradient(135deg, #3949ab, #5e35b1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
 
         .code-label {
             font-weight: 700;
-            color: #444;
-            margin-bottom: 8px;
+            color: #1a237e;
+            margin-bottom: 12px;
             display: block;
+            font-size: 1.05rem;
+            letter-spacing: 0.5px;
         }
         .code-row {
             display: flex;
-            gap: 10px;
+            gap: 12px;
             justify-content: center;
             align-items: center;
         }
         .code-input {
-            padding: 13px 18px;
-            font-size: 1.1rem;
+            padding: 16px 22px;
+            font-size: 1.15rem;
             font-family: 'Nunito', sans-serif;
-            border: 2px solid #ccc;
-            border-radius: 12px;
-            width: 240px;
+            font-weight: 600;
+            border: 3px solid transparent;
+            border-radius: 14px;
+            width: 260px;
             outline: none;
-            transition: border-color 0.3s, box-shadow 0.3s;
-            background: rgba(255,255,255,0.9);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            background: rgba(255,255,255,0.95);
+            box-shadow: 0 4px 12px rgba(57, 73, 171, 0.1);
         }
         .code-input:focus {
-            border-color: #2b7cba;
-            box-shadow: 0 0 0 3px rgba(43,124,186,0.15);
+            border-color: #3949ab;
+            box-shadow: 0 6px 20px rgba(57, 73, 171, 0.25), 0 0 0 4px rgba(57, 73, 171, 0.1);
+            transform: translateY(-2px);
+            background: rgba(255,255,255,1);
         }
-        .code-input::placeholder { color: #aaa; }
+        .code-input::placeholder { 
+            color: #90a4ae;
+            font-weight: 500;
+        }
 
         .btn-buscar {
-            padding: 13px 26px;
-            font-size: 1rem;
+            padding: 16px 32px;
+            font-size: 1.05rem;
             font-family: 'Nunito', sans-serif;
-            font-weight: 700;
-            background: linear-gradient(135deg, #2b7cba, #1a5a8a);
+            font-weight: 800;
+            background: linear-gradient(135deg, #3949ab, #5e35b1);
             color: white;
             border: none;
-            border-radius: 12px;
+            border-radius: 14px;
             cursor: pointer;
-            transition: transform 0.2s, box-shadow 0.2s;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 4px 12px rgba(57, 73, 171, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-buscar::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+        .btn-buscar:hover::before {
+            left: 100%;
         }
         .btn-buscar:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 18px rgba(26,90,138,0.3);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 24px rgba(57, 73, 171, 0.4);
+            background: linear-gradient(135deg, #283593, #4527a0);
+        }
+        .btn-buscar:active {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(57, 73, 171, 0.3);
+        }
+        .btn-buscar:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
         }
 
         .error-msg {
-            color: #d32f2f;
-            font-weight: 600;
-            margin-top: 10px;
+            color: #c62828;
+            font-weight: 700;
+            margin-top: 14px;
             display: none;
-            font-size: 0.95rem;
+            font-size: 1rem;
+            background: rgba(255, 235, 238, 0.9);
+            padding: 12px 20px;
+            border-radius: 10px;
+            border-left: 4px solid #c62828;
+            animation: shake 0.5s;
+        }
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
         }
 
         /* ═══════════════════════════════
@@ -170,199 +420,328 @@
            ═══════════════════════════════ */
         .results-view {
             display: none;
-            max-width: 1100px;
+            max-width: 1200px;
             width: 100%;
-            animation: fadeUp 0.45s ease;
+            animation: fadeSlideIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
         }
-        @keyframes fadeUp {
-            from { opacity: 0; transform: translateY(18px); }
-            to   { opacity: 1; transform: translateY(0); }
-        }
-
-        /* Logos en la página de resultados */
-        .results-logos {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 12px;
-            margin-bottom: 30px;
-            width: 100%;
-        }
-        .results-logos .logo-colegio {
-            margin-bottom: 5px;
-        }
-        .results-logos .logo-colegio img {
-            height: 100px;
-            filter: drop-shadow(0 2px 8px rgba(0,0,0,0.1));
-        }
-        .results-logos .logos-row-sm {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 15px;
-        }
-        .results-logos .logos-row-sm .logo-concurso img {
-            max-height: 150px;
-            max-width: 100%;
-            width: auto;
-            height: auto;
-            filter: drop-shadow(0 3px 10px rgba(0,0,0,0.1));
-        }
-        .results-logos .logos-row-sm .emmy img {
-            max-height: 130px;
-            max-width: 100%;
-            width: auto;
-            height: auto;
-            filter: drop-shadow(0 3px 10px rgba(0,0,0,0.12));
-            border-radius: 12px;
+        @keyframes fadeSlideIn {
+            from { 
+                opacity: 0; 
+                transform: translateY(40px) scale(0.95); 
+            }
+            to   { 
+                opacity: 1; 
+                transform: translateY(0) scale(1); 
+            }
         }
 
         .results-header {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            margin-bottom: 22px;
+            margin-bottom: 30px;
             flex-wrap: wrap;
-            gap: 12px;
+            gap: 16px;
+            animation: fadeInDown 0.6s ease-out;
         }
         .school-name {
             font-family: 'Fredoka One', cursive;
-            font-size: 1.55rem;
-            color: #1a3a6b;
+            font-size: 2rem;
+            background: linear-gradient(135deg, #1a237e, #3949ab);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 2px 8px rgba(26, 35, 126, 0.1);
+            animation: slideInLeft 0.6s ease-out;
+        }
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
         }
         .school-badge {
-            background: #1a3a6b;
+            background: linear-gradient(135deg, #1a237e, #3949ab);
             color: white;
-            padding: 5px 14px;
-            border-radius: 20px;
-            font-weight: 700;
-            font-size: 0.85rem;
-            margin-top: 4px;
+            padding: 8px 18px;
+            border-radius: 24px;
+            font-weight: 800;
+            font-size: 0.9rem;
+            margin-top: 6px;
             display: inline-block;
+            box-shadow: 0 4px 12px rgba(26, 35, 126, 0.3);
+            letter-spacing: 0.5px;
         }
         .btn-volver {
-            padding: 10px 20px;
-            font-size: 0.9rem;
+            padding: 12px 24px;
+            font-size: 0.95rem;
             font-family: 'Nunito', sans-serif;
             font-weight: 700;
-            background: #e0e0e0;
-            color: #333;
-            border: none;
-            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.9);
+            color: #1a237e;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
             cursor: pointer;
-            transition: background 0.2s;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            animation: slideInRight 0.6s ease-out;
         }
-        .btn-volver:hover { background: #ccc; }
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        .btn-volver:hover { 
+            background: #1a237e;
+            color: white;
+            border-color: #1a237e;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 16px rgba(26, 35, 126, 0.3);
+        }
+        .btn-volver:active {
+            transform: translateY(0);
+        }
 
         .levels-grid {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
-            gap: 16px;
+            gap: 20px;
         }
 
         .level-card {
-            background: rgba(255,255,255,0.92);
-            border-radius: 14px;
+            background: rgba(255,255,255,0.95);
+            border-radius: 18px;
             overflow: hidden;
-            box-shadow: 0 3px 12px rgba(0,0,0,0.07);
-            transition: transform 0.2s;
+            box-shadow: 0 4px 16px rgba(57, 73, 171, 0.12);
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            animation: cardFadeIn 0.6s ease-out backwards;
+            border: 2px solid transparent;
         }
-        .level-card:hover { transform: translateY(-3px); }
+        .level-card:nth-child(1) { animation-delay: 0.1s; }
+        .level-card:nth-child(2) { animation-delay: 0.2s; }
+        .level-card:nth-child(3) { animation-delay: 0.3s; }
+        .level-card:nth-child(4) { animation-delay: 0.4s; }
+        
+        @keyframes cardFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px) scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+        
+        .level-card:hover { 
+            transform: translateY(-6px) scale(1.02);
+            box-shadow: 0 12px 32px rgba(57, 73, 171, 0.2);
+        }
+        
+        .lv1.level-card:hover { border-color: rgba(212, 160, 23, 0.3); }
+        .lv2.level-card:hover { border-color: rgba(255, 107, 53, 0.3); }
+        .lv3.level-card:hover { border-color: rgba(67, 160, 71, 0.3); }
+        .lv4.level-card:hover { border-color: rgba(43, 124, 186, 0.3); }
 
         .level-hdr {
-            padding: 12px 16px;
+            padding: 14px 18px;
             color: white;
             font-weight: 800;
-            font-size: 1rem;
+            font-size: 1.05rem;
             display: flex;
             align-items: center;
-            gap: 7px;
+            gap: 8px;
+            position: relative;
+            overflow: hidden;
         }
-        .level-hdr .ico { font-size: 1.2rem; }
+        .level-hdr::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.6s;
+        }
+        .level-card:hover .level-hdr::before {
+            left: 100%;
+        }
+        .level-hdr .ico { 
+            font-size: 1.3rem;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
+        }
 
-        .lv1 .level-hdr { background: linear-gradient(135deg, #f9a825, #d4a017); }
-        .lv2 .level-hdr { background: linear-gradient(135deg, #ff6f00, #e65100); }
-        .lv3 .level-hdr { background: linear-gradient(135deg, #43a047, #2e7d32); }
-        .lv4 .level-hdr { background: linear-gradient(135deg, #2b7cba, #1565c0); }
+        .lv1 .level-hdr { background: linear-gradient(135deg, #f9a825, #fbc02d); }
+        .lv2 .level-hdr { background: linear-gradient(135deg, #ff6b35, #ff8c42); }
+        .lv3 .level-hdr { background: linear-gradient(135deg, #43a047, #66bb6a); }
+        .lv4 .level-hdr { background: linear-gradient(135deg, #1e88e5, #42a5f5); }
 
-        .level-body { padding: 14px 16px; }
+        .level-body { 
+            padding: 16px 18px;
+            max-height: 480px;
+            overflow-y: auto;
+        }
+        .level-body::-webkit-scrollbar {
+            width: 6px;
+        }
+        .level-body::-webkit-scrollbar-track {
+            background: #f5f5f5;
+            border-radius: 10px;
+        }
+        .level-body::-webkit-scrollbar-thumb {
+            background: #bdbdbd;
+            border-radius: 10px;
+        }
+        .level-body::-webkit-scrollbar-thumb:hover {
+            background: #9e9e9e;
+        }
 
         .p-item {
             display: flex;
             align-items: center;
-            padding: 9px 0;
+            padding: 11px 0;
             border-bottom: 1px solid #f0f0f0;
+            transition: all 0.3s ease;
+            animation: itemSlideIn 0.4s ease-out backwards;
         }
+        .p-item:nth-child(1) { animation-delay: 0.05s; }
+        .p-item:nth-child(2) { animation-delay: 0.1s; }
+        .p-item:nth-child(3) { animation-delay: 0.15s; }
+        .p-item:nth-child(4) { animation-delay: 0.2s; }
+        .p-item:nth-child(5) { animation-delay: 0.25s; }
+        
+        @keyframes itemSlideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
         .p-item:last-child { border-bottom: none; }
+        .p-item:hover {
+            background: rgba(57, 73, 171, 0.04);
+            padding-left: 8px;
+            border-radius: 8px;
+        }
 
         .p-num {
-            width: 26px; height: 26px;
+            width: 30px; height: 30px;
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
             font-weight: 800;
-            font-size: 0.75rem;
+            font-size: 0.8rem;
             color: white;
-            margin-right: 10px;
+            margin-right: 12px;
             flex-shrink: 0;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+            transition: transform 0.3s ease;
         }
-        .lv1 .p-num { background: #f9a825; }
-        .lv2 .p-num { background: #ff6f00; }
-        .lv3 .p-num { background: #43a047; }
-        .lv4 .p-num { background: #2b7cba; }
+        .p-item:hover .p-num {
+            transform: scale(1.15) rotate(5deg);
+        }
+        .lv1 .p-num { background: linear-gradient(135deg, #f9a825, #fbc02d); }
+        .lv2 .p-num { background: linear-gradient(135deg, #ff6b35, #ff8c42); }
+        .lv3 .p-num { background: linear-gradient(135deg, #43a047, #66bb6a); }
+        .lv4 .p-num { background: linear-gradient(135deg, #1e88e5, #42a5f5); }
 
-        .p-name { font-weight: 600; color: #333; font-size: 0.92rem; }
+        .p-name { 
+            font-weight: 600; 
+            color: #263238; 
+            font-size: 0.95rem;
+            line-height: 1.4;
+        }
 
         /* ── Responsive ── */
         @media (max-width: 900px) {
             .levels-grid { grid-template-columns: repeat(2, 1fr); }
         }
-        @media (max-width: 480px) {
+        @media (max-width: 700px) {
             .logos-row {
+                flex-direction: row;
+                gap: 12px;
+                justify-content: center;
+                align-items: center;
+            }
+            .logos-row .logo-concurso img { height: 160px; }
+            .logos-row .emmy img { height: 140px; }
+            .greeting { 
+                font-size: 2rem;
+                line-height: 1.1;
+            }
+            .description { 
+                font-size: 0.95rem;
+                line-height: 1.6;
+            }
+            .code-row { 
                 flex-direction: column;
                 gap: 12px;
             }
-            .logos-row .logo-concurso img { max-height: 200px; }
-            .logos-row .emmy img { max-height: 170px; }
-            .greeting { font-size: 2rem; }
-            .code-row { flex-direction: column; }
-            .code-input { width: 100%; }
+            .code-input { 
+                width: 100%;
+                max-width: 320px;
+            }
+            .btn-buscar {
+                width: 100%;
+                max-width: 320px;
+            }
             .logo-colegio {
                 position: relative;
                 top: 0; left: 0;
                 text-align: center;
-                margin-bottom: 8px;
+                margin-bottom: 15px;
             }
-            .levels-grid { grid-template-columns: 1fr; }
+            .logo-colegio img {
+                height: 200px;
+            }
+            .levels-grid { 
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
             .results-header {
                 flex-direction: column;
                 text-align: center;
             }
-            /* Logos en resultados responsive - mantener lado a lado en iPhone */
-            .results-logos .logo-colegio img {
-                height: 55px;
+            .school-name {
+                font-size: 1.6rem;
             }
-            .results-logos .logos-row-sm {
-                flex-direction: row !important;
-                gap: 6px;
-                align-items: center;
-                justify-content: center;
+            .level-body {
+                max-height: 400px;
             }
-            .results-logos .logos-row-sm .logo-concurso,
-            .results-logos .logos-row-sm .emmy {
-                flex: 0 1 auto;
+            /* Ocultar algunas formas en móviles para mejor rendimiento */
+            .bg-hex, .bg-square.s2, .bg-circle.c3 {
+                display: none;
             }
-            .results-logos .logos-row-sm .logo-concurso img {
-                max-height: 65px;
-                width: auto;
-                max-width: 140px;
-            }
-            .results-logos .logos-row-sm .emmy img {
-                max-height: 60px;
-                width: auto;
-                max-width: 140px;
-            }
+        }
+        
+        /* ── Animación de carga ── */
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        .loading-spinner {
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+            border: 3px solid rgba(255,255,255,0.3);
+            border-top-color: white;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            margin-left: 8px;
         }
     </style>
 </head>
@@ -372,6 +751,16 @@
 <div class="bg-tri t2"></div>
 <div class="bg-tri t3"></div>
 <div class="bg-tri t4"></div>
+
+<div class="bg-circle bg-shape c1"></div>
+<div class="bg-circle bg-shape c2"></div>
+<div class="bg-circle bg-shape c3"></div>
+
+<div class="bg-square bg-shape s1"></div>
+<div class="bg-square bg-shape s2"></div>
+
+<div class="bg-hex bg-shape h1"></div>
+<div class="bg-hex bg-shape h2"></div>
 
 <div class="page">
 
@@ -393,17 +782,17 @@
         </div>
 
         <div class="info-panel">
-            <h1 class="greeting">¡Hola!</h1>
+            <h1 class="greeting">¡Descubre a los Clasificados! 🎉</h1>
             <p class="description">
-                Bienvenidos al <strong>14° Concurso de Matemáticas</strong>.
-                Ingresa el código de tu colegio para ver
-                los participantes y sus respectivos niveles.
+                ¡Bienvenidos al <strong>14° Concurso de Matemáticas Emmy Noether</strong>!✨<br>
+                Ingresa el código de tu colegio y descubre quiénes lograron clasificarse.
+                <strong>¡Que comience la aventura matemática!</strong>
             </p>
-            <label class="code-label" for="codigoInput">Código colegio</label>
+            <label class="code-label" for="codigoInput"> Código de tu colegio</label>
             <div class="code-row">
                 <input type="text" id="codigoInput" class="code-input"
-                       placeholder="Ej. 01, 02, 14..." autocomplete="off" maxlength="10">
-                <button class="btn-buscar" onclick="buscarColegio()">Buscar</button>
+                       placeholder="Ejemplo: 01, 14, 21..." autocomplete="off" maxlength="10">
+                <button class="btn-buscar" onclick="buscarColegio()">🔍 Buscar</button>
             </div>
             <p class="error-msg" id="errorMsg"></p>
         </div>
@@ -411,22 +800,6 @@
 
     <!-- ══ RESULTADOS ══ -->
     <div class="results-view" id="resultsSection">
-
-        <!-- Logos en resultados (igual que portada) -->
-        <div class="results-logos">
-            <div class="logo-colegio">
-                <img src="logo-colegio.png" alt="Colegio Theodoro Herzl">
-            </div>
-            <div class="logos-row logos-row-sm">
-                <div class="logo-concurso">
-                    <img src="logo-concurso.png" alt="14° Concurso de Matemáticas">
-                </div>
-                <div class="emmy">
-                    <img src="emmy-noether.png" alt="Emmy Amelie Noether">
-                </div>
-            </div>
-        </div>
-
         <div class="results-header">
             <div>
                 <div class="school-name" id="schoolName"></div>
@@ -439,304 +812,96 @@
 </div>
 
 <script>
-// URL del Google Apps Script conectado a la hoja de ClasifiCados semifinal Emmy 2025
-const GOOGLE_APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyy1yOS_Mkk4FFwe7-9iROgDETpqJksSgCOzdb8vdhm5cbaRsjE2Sz-KPJLkz5Z2EMT/exec';
+// ══════════════════════════════════════════════════════════════
+// CONFIGURACIÓN - URL de Google Apps Script
+// ══════════════════════════════════════════════════════════════
+const SHEETS_API_URL = 'https://script.google.com/macros/s/AKfycbyy1yOS_Mkk4FFwe7-9iROgDETpqJksSgCOzdb8vdhm5cbaRsjE2Sz-KPJLkz5Z2EMT/exec';
 
-let colegios = {
-    "01": {
-        nombre: "Columbus School",
-        niveles: {
-            "Nivel 1": ["Federico Bedoya Correa", "Ignacio Parra Schuler", "Santiago Saldarriaga Lizarazo Jaramillo"],
-            "Nivel 2": ["Agustín Borda Azcárate"],
-            "Nivel 3": [],
-            "Nivel 4": ["Benjamín Fernández Duque"]
-        }
-    },
-    "02": {
-        nombre: "Canadiense",
-        niveles: {
-            "Nivel 1": [],
-            "Nivel 2": ["Susana Urrea Pérez", "Miguel Palacio Díaz", "Samantha Uribe Corrales"],
-            "Nivel 3": ["Pablo Posada Delgado"],
-            "Nivel 4": ["Jacobo Cosme Caicedo"]
-        }
-    },
-    "03": {
-        nombre: "Campestre Horizontes",
-        niveles: {
-            "Nivel 1": ["Ariadna Hernández De Ávila", "Ismael Londoño Gil", "Mateo González Izquierdo", "Amelia Gutiérrez Pizarro", "Emiliano Vallejo Solano", "Florencia Lema Del Río"],
-            "Nivel 2": ["Elías Ochoa Naranjo Correa Velilla", "Luis Federico Palacio Cadavid", "Julieta Serna Aristizábal", "Isabel Cardona Carvajal", "Elena Valderrama", "Juan Pablo Herrera Gutiérrez", "José David Cardozo Zuluaga"],
-            "Nivel 3": ["Marco Thomas Ortiz Puerta", "Simón José Rojas Hernández", "Pablo Roa Escobar", "Julieta Gil Arbeláez", "Samuel Hernández Arango"],
-            "Nivel 4": ["Simón Sierra Loaiza"]
-        }
-    },
-    "04": {
-        nombre: "San José De La Salle",
-        niveles: {
-            "Nivel 1": ["Jerónimo Giraldo Zabala"],
-            "Nivel 2": ["Tomás Pérez Duque", "Gregorio Bernal Kisner", "Santiago Restrepo Molina", "Abdul Karim Dabaja Yibara", "Santiago López Gallego"],
-            "Nivel 3": ["Samuel Álvarez Godoy"],
-            "Nivel 4": ["Juan Lucas Niño Candela", "Emiliano Barco Duque", "Mariana Sánchez Puerta", "Micheel González Arroyave", "David Rico Marín", "Gabriela Velásquez Montoya"]
-        }
-    },
-    "05": {
-        nombre: "Sagrado Corazón Montemayor",
-        niveles: {
-            "Nivel 1": ["Maximiliano López Valencia"],
-            "Nivel 2": ["Tomás Salazar Mejía"],
-            "Nivel 3": ["Simón Jaramillo Botero", "Juan Martín Trigos Cabrales"],
-            "Nivel 4": ["Juan José Puerta Hernández", "Ana María Vélez Echavarría"]
-        }
-    },
-    "06": {
-        nombre: "Montessori",
-        niveles: {
-            "Nivel 1": ["Gabriel Duque Rodríguez", "Máximo James Christie", "Miguel Zuluaga Ruiz"],
-            "Nivel 2": ["Martín Donado Jiménez"],
-            "Nivel 3": ["Mariana Barreneche Hoyos"],
-            "Nivel 4": ["Isaac Gutiérrez Correa"]
-        }
-    },
-    "07": {
-        nombre: "Cumbres",
-        niveles: {
-            "Nivel 1": ["María José Jiménez Martínez", "Francesca Orozco Martínez", "Juan José Agudelo"],
-            "Nivel 2": [],
-            "Nivel 3": ["Mariana Sandoval Gallego"],
-            "Nivel 4": ["Alejandro Alfonso Batista Delgado"]
-        }
-    },
-    "08": {
-        nombre: "San José de las Vegas",
-        niveles: {
-            "Nivel 1": ["Juan José Sepúlveda Chía", "Daniel Alejandro Duque Arango"],
-            "Nivel 2": ["Isabella Tamayo Ospina", "Emilia Bedoya Guzmán"],
-            "Nivel 3": ["Manuela Del Valle Cardona"],
-            "Nivel 4": ["Gabriel Vásquez Cabrera", "Nicolás Ospina Grajales", "Alejandro Tamayo Hincapié"]
-        }
-    },
-    "09": {
-        nombre: "Marymount",
-        niveles: {
-            "Nivel 1": ["Emma Arango Beltrán", "Guadalupe Duque González"],
-            "Nivel 2": ["María Molina", "Helena Sierra Restrepo"],
-            "Nivel 3": ["Camila Llano Tobón", "Manuela Machado Gómez"],
-            "Nivel 4": ["Isabela Navarro Londoño"]
-        }
-    },
-    "10": {
-        nombre: "Fontán",
-        niveles: {
-            "Nivel 1": ["Oliver Tober Gil", "Antonio Ríos Villegas", "Esteban Abel Díaz López"],
-            "Nivel 2": ["Simón Ramírez Mendoza"],
-            "Nivel 3": ["Luis Miguel Estrada Bedoya"],
-            "Nivel 4": []
-        }
-    },
-    "11": {
-        nombre: "La Enseñanza",
-        niveles: {
-            "Nivel 1": ["María Clara Peñaloza Flórez", "María José Salazar Hernández", "Mariana Martínez Herrera", "Ana María Villegas Zuluaga"],
-            "Nivel 2": ["Shakti Parra Ramírez", "María Cristina Jiménez Latorre", "Mariana Vasco Valencia", "Valeria Montenegro Lizarazo"],
-            "Nivel 3": ["Isabella Castrillón Cruz", "Camila Restrepo Correa", "Manuela Dávila López", "Gabriela Gómez Morales", "Alejandra Cortés De La Espriella", "Juliana Rozo Romero", "Laura Sofía Giraldo Palacio"],
-            "Nivel 4": ["Susana Monsalve Collazos", "Valeria Tobón Walteros", "María Antonia Ortiz Gutiérrez", "María Agudelo Arredondo", "Sara Gómez", "Mariana Rojas Mejía", "Juliana Pérez Vásquez"]
-        }
-    },
-    "12": {
-        nombre: "Santa María Del Rosario",
-        niveles: {
-            "Nivel 1": ["Samuel Ángel Patiño"],
-            "Nivel 2": ["Gerardo Valentino Soto", "Luciana Córdoba Gallón"],
-            "Nivel 3": ["Emiliana Giraldo San Martín"],
-            "Nivel 4": []
-        }
-    },
-    "13": {
-        nombre: "Aspaen Almenares",
-        niveles: {
-            "Nivel 1": ["Julieta Buitrago López", "Mariangel Aranzazu Rodríguez"],
-            "Nivel 2": [],
-            "Nivel 3": [],
-            "Nivel 4": []
-        }
-    },
-    "14": {
-        nombre: "Corazonista Medellín",
-        niveles: {
-            "Nivel 1": ["Samuel Quintero García", "Martín Emilio Mosquera Pinedo"],
-            "Nivel 2": ["José Mateo Carvajal Orjuela", "Ana Sofía Zuluaga Cañizales", "Martina Tobón Borrero", "Gabor Gómez Molnár"],
-            "Nivel 3": ["Esteban Pérez Montoya", "Salomón Jiménez Vergara"],
-            "Nivel 4": ["Federico Berrío", "Samuel Patiño Osorno", "Pedro Berrío Soto", "Nicolás Hernández Hernández", "Miguel Ángel Uribe Zuluaga", "Jerónimo Mayorga Murillo", "Sebastián Villa Suárez"]
-        }
-    },
-    "15": {
-        nombre: "Alcaravanes",
-        niveles: {
-            "Nivel 1": [],
-            "Nivel 2": ["Matías Castro Suárez"],
-            "Nivel 3": [],
-            "Nivel 4": []
-        }
-    },
-    "16": {
-        nombre: "Colombo Británico Envigado",
-        niveles: {
-            "Nivel 1": [],
-            "Nivel 2": [],
-            "Nivel 3": ["Juan Pablo Mesa Mejía", "Rafael Cárdenas Posada", "David Osorio Ruiz"],
-            "Nivel 4": ["Carolina Barco Arbeláez", "Matías Chaves Múnera"]
-        }
-    },
-    "17": {
-        nombre: "Teresiano",
-        niveles: {
-            "Nivel 1": [],
-            "Nivel 2": ["Juanita Rojas Moreno"],
-            "Nivel 3": ["José Miguel Murillo Peláez"],
-            "Nivel 4": []
-        }
-    },
-    "18": {
-        nombre: "Bethlemitas",
-        niveles: {
-            "Nivel 1": [],
-            "Nivel 2": ["María José Álvarez Álvarez", "Carolina Arango Vélez"],
-            "Nivel 3": ["Sofía Zuluaga"],
-            "Nivel 4": ["Guadalupe Herrera Cardona"]
-        }
-    },
-    "19": {
-        nombre: "Instituto San Carlos",
-        niveles: {
-            "Nivel 1": [],
-            "Nivel 2": ["Valeria Torres Suárez", "Juan Antonio Castaño Castañeda"],
-            "Nivel 3": ["Emiliano García Vásquez"],
-            "Nivel 4": ["Sebastián Velásquez González"]
-        }
-    },
-    "20": {
-        nombre: "San Ignacio de Loyola",
-        niveles: {
-            "Nivel 1": [],
-            "Nivel 2": ["Santiago Mendoza Arias", "Juan Manuel Hoyos Osorio"],
-            "Nivel 3": ["Pablo Ruiz"],
-            "Nivel 4": ["Miguel Ángel Franco Carmona", "Alejandro Molina Parada"]
-        }
-    }
-};
+// Variable global para almacenar los datos cargados
+let colegios = {};
+let datosListos = false;
+let cargandoDatos = false;
 
 const lvIcons = { "Nivel 1": "\u{1F331}", "Nivel 2": "\u2B50", "Nivel 3": "\u{1F525}", "Nivel 4": "\u{1F3C6}" };
 
-// Función para cargar datos desde Google Apps Script
-async function cargarDatosGoogleSheets() {
-    if (GOOGLE_APPS_SCRIPT_URL === 'TU_URL_AQUI') {
-        console.log('Usando datos locales. Configure GOOGLE_APPS_SCRIPT_URL para conectar con Google Sheets.');
-        return;
-    }
+// Función para cargar datos desde Google Sheets
+async function cargarDatos() {
+    if (datosListos || cargandoDatos) return;
     
-    console.log('🔄 Cargando datos desde Google Sheets...');
+    cargandoDatos = true;
+    const btnBuscar = document.querySelector('.btn-buscar');
+    const textoOriginal = btnBuscar.innerHTML;
+    btnBuscar.innerHTML = 'Cargando datos<span class="loading-spinner"></span>';
+    btnBuscar.disabled = true;
     
     try {
-        const response = await fetch(GOOGLE_APPS_SCRIPT_URL);
-        
+        const response = await fetch(SHEETS_API_URL);
         if (!response.ok) {
-            throw new Error(`HTTP error! status: ${response.status}`);
+            throw new Error('Error al cargar los datos');
         }
         
-        const datos = await response.json();
+        colegios = await response.json();
+        datosListos = true;
+        btnBuscar.innerHTML = textoOriginal;
+        btnBuscar.disabled = false;
         
-        // Verificar que los datos tengan la estructura correcta
-        if (datos && typeof datos === 'object' && Object.keys(datos).length > 0) {
-            // Actualizar colegios con los datos del servidor
-            colegios = datos;
-            console.log('✅ Datos cargados desde Google Sheets correctamente');
-            console.log('Total de colegios:', Object.keys(colegios).length);
-            console.log('Colegios disponibles:', Object.keys(colegios).map(k => `${k}: ${colegios[k].nombre}`).join(', '));
-        } else {
-            throw new Error('Los datos recibidos están vacíos o tienen formato incorrecto');
-        }
+        console.log('Datos cargados exitosamente:', colegios);
     } catch (error) {
-        console.error('❌ Error al cargar datos desde Google Sheets:', error);
-        console.log('📋 Usando datos locales como respaldo');
-        console.log('Total de colegios (local):', Object.keys(colegios).length);
+        console.error('Error cargando datos:', error);
+        const err = document.getElementById('errorMsg');
+        err.textContent = 'Error al cargar los datos. Por favor, verifica la conexión e intenta de nuevo.';
+        err.style.display = 'block';
+        btnBuscar.innerHTML = textoOriginal;
+        btnBuscar.disabled = false;
+        cargandoDatos = false;
     }
 }
 
 // Cargar datos al iniciar la página
-window.addEventListener('DOMContentLoaded', () => {
-    cargarDatosGoogleSheets();
-});
+window.addEventListener('DOMContentLoaded', cargarDatos);
+
 
 function buscarColegio() {
-    const raw = document.getElementById('codigoInput').value.trim();
-    const err = document.getElementById('errorMsg');
-    
-    console.log('🔍 Buscando código:', raw);
-    
-    if (!raw) { 
-        err.textContent = "Por favor ingresa un código."; 
-        err.style.display = 'block'; 
-        return; 
+    // Verificar que los datos estén cargados
+    if (!datosListos) {
+        const err = document.getElementById('errorMsg');
+        err.textContent = "Espera un momento, estamos cargando los datos...";
+        err.style.display = 'block';
+        // Intentar cargar los datos si no se han cargado
+        cargarDatos();
+        return;
     }
     
+    const raw = document.getElementById('codigoInput').value.trim();
+    const err = document.getElementById('errorMsg');
+    if (!raw) { err.textContent = "Por favor ingresa un código."; err.style.display = 'block'; return; }
     // Normalizar: "1" → "01", "5" → "05", "14" → "14"
     const num = parseInt(raw, 10);
     const val = isNaN(num) ? raw : String(num).padStart(2, '0');
-    
-    console.log('🔍 Código normalizado:', val);
-    console.log('📚 Colegios disponibles:', Object.keys(colegios));
-    
     const col = colegios[val];
-    
-    if (!col) { 
-        err.textContent = "Código no encontrado. Verifica e intenta de nuevo."; 
-        err.style.display = 'block'; 
-        console.log('❌ Colegio no encontrado para código:', val);
-        return; 
-    }
-    
-    console.log('✅ Colegio encontrado:', col.nombre);
-    console.log('📋 Niveles:', col.niveles);
-    
+    if (!col) { err.textContent = "Código no encontrado. Verifica e intenta de nuevo."; err.style.display = 'block'; return; }
     err.style.display = 'none';
     document.getElementById('searchSection').style.display = 'none';
     const r = document.getElementById('resultsSection');
     r.style.display = 'block';
     document.getElementById('schoolName').textContent = col.nombre;
     document.getElementById('schoolBadge').textContent = "Código: " + val;
-    
     const g = document.getElementById('levelsGrid');
     g.innerHTML = '';
     let n = 0;
-    
     for (const [niv, parts] of Object.entries(col.niveles)) {
         n++;
-        console.log(`📊 Procesando ${niv}:`, parts.length, 'participantes');
-        
-        // Solo ocultar si el array existe y tiene longitud 0
-        if (Array.isArray(parts) && parts.length === 0) {
-            console.log(`⏭️ Saltando ${niv} (sin participantes)`);
-            continue;
-        }
-        
+        if (parts.length === 0) continue; // Ocultar niveles sin participantes
         const c = document.createElement('div');
         c.className = 'level-card lv' + n;
         let h = '';
-        
-        if (Array.isArray(parts) && parts.length > 0) {
-            parts.forEach((nm, i) => {
-                h += '<div class="p-item"><div class="p-num">' + (i+1) + '</div><span class="p-name">' + nm + '</span></div>';
-            });
-        } else {
-            h = '<p style="color:#999;font-style:italic;padding:8px 0">Sin participantes</p>';
-        }
-        
+        parts.forEach((nm, i) => {
+            h += '<div class="p-item"><div class="p-num">' + (i+1) + '</div><span class="p-name">' + nm + '</span></div>';
+        });
+        if (!parts.length) h = '<p style="color:#999;font-style:italic;padding:8px 0">Sin participantes</p>';
         c.innerHTML = '<div class="level-hdr"><span class="ico">' + (lvIcons[niv]||"\u{1F4D0}") + '</span>' + niv + '</div><div class="level-body">' + h + '</div>';
         g.appendChild(c);
-        console.log(`✅ ${niv} agregado al DOM`);
     }
-    
-    console.log('🎉 Búsqueda completada');
 }
 
 function volver() {

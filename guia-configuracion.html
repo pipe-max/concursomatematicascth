@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guía de Configuración - Concurso de Matemáticas</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        h1 {
+            color: #667eea;
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 2.5rem;
+        }
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 1.1rem;
+        }
+        .step {
+            background: #f8f9fa;
+            border-left: 5px solid #667eea;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+        }
+        .step-number {
+            background: #667eea;
+            color: white;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+        .step-title {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 10px;
+        }
+        .step-content {
+            color: #555;
+            line-height: 1.8;
+            margin-left: 45px;
+        }
+        .code-block {
+            background: #2d3748;
+            color: #68d391;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 10px 0;
+            font-family: 'Courier New', monospace;
+            overflow-x: auto;
+        }
+        .highlight {
+            background: #ffd93d;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-weight: bold;
+        }
+        .warning {
+            background: #fff3cd;
+            border-left: 5px solid #ffc107;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+        .success {
+            background: #d4edda;
+            border-left: 5px solid #28a745;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+        .info {
+            background: #d1ecf1;
+            border-left: 5px solid #17a2b8;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+        ul {
+            margin-left: 20px;
+            margin-top: 10px;
+        }
+        li {
+            margin: 8px 0;
+            color: #555;
+        }
+        .table-example {
+            margin: 15px 0;
+            border-collapse: collapse;
+            width: 100%;
+        }
+        .table-example th {
+            background: #667eea;
+            color: white;
+            padding: 10px;
+            text-align: left;
+        }
+        .table-example td {
+            border: 1px solid #ddd;
+            padding: 10px;
+        }
+        .table-example tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+        .btn {
+            background: #667eea;
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            margin: 5px;
+        }
+        .btn:hover {
+            background: #5568d3;
+        }
+        .center {
+            text-align: center;
+            margin: 30px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎯 Guía de Configuración</h1>
+        <p class="subtitle">Sistema de Clasificados - 14° Concurso de Matemáticas</p>
+
+        <div class="success">
+            <strong>✅ ¡Buenas noticias!</strong><br>
+            El sistema ha sido reestructurado para trabajar con Google Sheets en tiempo real. 
+            Ahora cada nivel tiene su propia pestaña, lo que hace más fácil leer, editar y corregir la información.
+        </div>
+
+        <div class="step">
+            <div class="step-title">
+                <span class="step-number">1</span>
+                Abrir Google Apps Script
+            </div>
+            <div class="step-content">
+                <ol>
+                    <li>Abre tu hoja de Google Sheets</li>
+                    <li>Ve al menú <strong>Extensiones</strong> → <strong>Apps Script</strong></li>
+                    <li>Borra todo el código que aparece</li>
+                    <li>Abre el archivo <span class="highlight">apps-script.js</span> de este proyecto</li>
+                    <li>Copia TODO el contenido y pégalo en Apps Script</li>
+                    <li>Guarda (Ctrl+S o Cmd+S)</li>
+                </ol>
+            </div>
+        </div>
+
+        <div class="step">
+            <div class="step-title">
+                <span class="step-number">2</span>
+                Implementar como Aplicación Web
+            </div>
+            <div class="step-content">
+                <ol>
+                    <li>En Apps Script, haz clic en <strong>Implementar</strong> → <strong>Nueva implementación</strong></li>
+                    <li>Selecciona tipo: <strong>Aplicación web</strong></li>
+                    <li>Configuración:
+                        <ul>
+                            <li>Ejecutar como: <strong>Yo</strong></li>
+                            <li>Quién tiene acceso: <strong>Cualquier persona</strong> ⚠️ Importante</li>
+                        </ul>
+                    </li>
+                    <li>Haz clic en <strong>Implementar</strong></li>
+                    <li>Autoriza los permisos cuando te lo pida</li>
+                    <li><span class="highlight">COPIA LA URL</span> que te da (algo como: https://script.google.com/macros/s/AKfycby.../exec)</li>
+                </ol>
+            </div>
+        </div>
+
+        <div class="step">
+            <div class="step-title">
+                <span class="step-number">3</span>
+                Configurar el archivo HTML
+            </div>
+            <div class="step-content">
+                <p>Abre el archivo <strong>index.html</strong> y busca esta línea (cerca del inicio del script):</p>
+                <div class="code-block">
+const SHEETS_API_URL = 'TU_URL_DE_GOOGLE_SHEETS_AQUI';
+                </div>
+                <p>Reemplázala con:</p>
+                <div class="code-block">
+const SHEETS_API_URL = 'https://script.google.com/macros/s/AKfycby.../exec';
+                </div>
+                <p><em>(Usa la URL que copiaste en el paso 2)</em></p>
+            </div>
+        </div>
+
+        <div class="step">
+            <div class="step-title">
+                <span class="step-number">4</span>
+                Verificar estructura de Google Sheets
+            </div>
+            <div class="step-content">
+                <p>Tu hoja debe tener estas pestañas:</p>
+                <ul>
+                    <li><strong>Códigos</strong> - Mapeo de códigos a nombres de colegios</li>
+                    <li><strong>Nivel 1</strong> - Estudiantes de nivel 1</li>
+                    <li><strong>Nivel 2</strong> - Estudiantes de nivel 2</li>
+                    <li><strong>Nivel 3</strong> - Estudiantes de nivel 3</li>
+                    <li><strong>Nivel 4</strong> - Estudiantes de nivel 4</li>
+                </ul>
+                
+                <p style="margin-top: 20px;"><strong>Ejemplo de pestaña "Códigos":</strong></p>
+                <table class="table-example">
+                    <thead>
+                        <tr>
+                            <th>A: Código</th>
+                            <th>B: Colegio</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>01</td>
+                            <td>Columbus School</td>
+                        </tr>
+                        <tr>
+                            <td>02</td>
+                            <td>Canadiense</td>
+                        </tr>
+                        <tr>
+                            <td>03</td>
+                            <td>Campestre Horizontes</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <p style="margin-top: 20px;"><strong>Ejemplo de pestaña "Nivel 1" (y otras):</strong></p>
+                <table class="table-example">
+                    <thead>
+                        <tr>
+                            <th>A: Nivel</th>
+                            <th>B: No.</th>
+                            <th>C: Nombre completo</th>
+                            <th>D: Colegio</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1</td>
+                            <td>1</td>
+                            <td>Julieta Buitrago López</td>
+                            <td>Aspaen Almenares</td>
+                        </tr>
+                        <tr>
+                            <td>1</td>
+                            <td>2</td>
+                            <td>Mariangel Aranzazu Rodríguez</td>
+                            <td>Aspaen Almenares</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="warning">
+            <strong>⚠️ Importante:</strong><br>
+            Los nombres de los colegios en las pestañas de niveles deben coincidir EXACTAMENTE con los nombres en la pestaña "Códigos". 
+            El script puede manejar diferencias menores (mayúsculas, espacios extra), pero es mejor mantenerlos idénticos.
+        </div>
+
+        <div class="step">
+            <div class="step-title">
+                <span class="step-number">5</span>
+                Probar el sistema
+            </div>
+            <div class="step-content">
+                <ol>
+                    <li>Abre el archivo <strong>index.html</strong> en tu navegador</li>
+                    <li>Espera a que carguen los datos (verás "Cargando datos..." brevemente)</li>
+                    <li>Ingresa un código de colegio (ejemplo: 01, 14, 21)</li>
+                    <li>Haz clic en "Buscar"</li>
+                    <li>Deberías ver la información organizada por niveles</li>
+                </ol>
+            </div>
+        </div>
+
+        <div class="info">
+            <strong>💡 Ventajas del nuevo sistema:</strong><br>
+            <ul style="margin-top: 10px;">
+                <li>✅ Actualización en tiempo real (edita Google Sheets y refresca la página)</li>
+                <li>✅ Más fácil de leer y organizar</li>
+                <li>✅ Menos errores al editar</li>
+                <li>✅ Correcciones centralizadas en la pestaña "Códigos"</li>
+                <li>✅ Fácil mover estudiantes entre niveles</li>
+            </ul>
+        </div>
+
+        <div class="step">
+            <div class="step-title">
+                <span class="step-number">6</span>
+                Corregir nombres y colegios
+            </div>
+            <div class="step-content">
+                <p><strong>Para corregir nombres de estudiantes:</strong></p>
+                <ol>
+                    <li>Abre la pestaña del nivel correspondiente</li>
+                    <li>Busca al estudiante en la columna C</li>
+                    <li>Corrige directamente en la celda</li>
+                    <li>Guarda y refresca la página web</li>
+                </ol>
+
+                <p style="margin-top: 15px;"><strong>Para corregir nombres de colegios:</strong></p>
+                <ol>
+                    <li>Ve a la pestaña "Códigos"</li>
+                    <li>Corrige el nombre del colegio en la columna B</li>
+                    <li>Busca ese colegio en todas las pestañas de niveles (Ctrl+F)</li>
+                    <li>Actualiza el nombre para que coincida exactamente</li>
+                    <li>Guarda y refresca la página web</li>
+                </ol>
+            </div>
+        </div>
+
+        <div class="success">
+            <strong>🎉 ¡Todo listo!</strong><br>
+            Una vez completados estos pasos, tu sistema estará funcionando. Cualquier cambio que hagas en Google Sheets 
+            se reflejará automáticamente en la página web (solo necesitas refrescar F5).
+        </div>
+
+        <div class="center">
+            <a href="index.html" class="btn">Ir a la página principal</a>
+            <a href="INSTRUCCIONES-CONFIGURACION.md" class="btn">Ver instrucciones detalladas</a>
+        </div>
+
+        <div class="info" style="margin-top: 30px;">
+            <strong>📁 Archivos del proyecto:</strong><br>
+            <ul style="margin-top: 10px;">
+                <li><strong>index.html</strong> - Página web principal</li>
+                <li><strong>apps-script.js</strong> - Código para Google Apps Script</li>
+                <li><strong>INSTRUCCIONES-CONFIGURACION.md</strong> - Instrucciones detalladas paso a paso</li>
+                <li><strong>CORRECCIONES.md</strong> - Guía de correcciones y cambios realizados</li>
+                <li><strong>guia-configuracion.html</strong> - Esta guía visual (¡la estás viendo!)</li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>

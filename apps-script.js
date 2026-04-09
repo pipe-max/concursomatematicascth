@@ -1,14 +1,13 @@
 /**
  * Google Apps Script para el 14° Concurso de Matemáticas
- * Adaptado para la estructura de ClasifiCados semifinal Emmy 2025
+ * Adaptado para la estructura con pestañas separadas por nivel
  * 
- * ESTRUCTURA:
+ * NUEVA ESTRUCTURA:
  * - Pestaña "Códigos": Columna A (Código), Columna B (Colegio)
- * - Pestaña "Sheet1": 
- *   - Columnas A-D: Nivel 1 (Número, Nombre, Apellidos, Institución)
- *   - Columnas E-H: Nivel 2 (Número, Nombre, Apellidos, Institución)
- *   - Columnas I-L: Nivel 3 (Número, Nombre, Apellidos, Institución)
- *   - Columnas M-P: Nivel 4 (Número, Nombre, Apellidos, Institución)
+ * - Pestaña "Nivel 1": Columna A (Nivel), Columna B (No.), Columna C (Nombre completo), Columna D (Colegio)
+ * - Pestaña "Nivel 2": Columna A (Nivel), Columna B (No.), Columna C (Nombre completo), Columna D (Colegio)
+ * - Pestaña "Nivel 3": Columna A (Nivel), Columna B (No.), Columna C (Nombre completo), Columna D (Colegio)
+ * - Pestaña "Nivel 4": Columna A (Nivel), Columna B (No.), Columna C (Nombre completo), Columna D (Colegio)
  */
 
 function doGet(e) {
@@ -19,14 +18,6 @@ function doGet(e) {
   if (!codigosSheet) {
     return ContentService
       .createTextOutput(JSON.stringify({error: 'No se encontró la pestaña Códigos'}))
-      .setMimeType(ContentService.MimeType.JSON);
-  }
-  
-  // Leer la pestaña de datos (Sheet1)
-  const dataSheet = ss.getSheetByName('Sheet1');
-  if (!dataSheet) {
-    return ContentService
-      .createTextOutput(JSON.stringify({error: 'No se encontró la pestaña Sheet1'}))
       .setMimeType(ContentService.MimeType.JSON);
   }
   
@@ -68,50 +59,46 @@ function doGet(e) {
     return nombreTrim;
   }
   
-  // Leer datos de estudiantes
-  const data = dataSheet.getDataRange().getValues();
-  
   // Objeto para almacenar los colegios organizados
   const colegiosPorNombre = {};
   
-  // Procesar cada nivel (4 bloques de 4 columnas cada uno)
-  const niveles = [
-    {nombre: 'Nivel 1', colNumero: 0, colNombre: 1, colApellidos: 2, colColegio: 3}, // A-D (índice 0-3)
-    {nombre: 'Nivel 2', colNumero: 4, colNombre: 5, colApellidos: 6, colColegio: 7}, // E-H (índice 4-7)
-    {nombre: 'Nivel 3', colNumero: 8, colNombre: 9, colApellidos: 10, colColegio: 11}, // I-L (índice 8-11)
-    {nombre: 'Nivel 4', colNumero: 12, colNombre: 13, colApellidos: 14, colColegio: 15}  // M-P (índice 12-15)
-  ];
+  // Procesar cada pestaña de nivel
+  const nombresPestanas = ['Nivel 1', 'Nivel 2', 'Nivel 3', 'Nivel 4'];
   
-  // Empezar desde la fila 2 (índice 1) para saltar encabezados
-  for (let i = 1; i < data.length; i++) {
-    const row = data[i];
+  nombresPestanas.forEach(nombreNivel => {
+    const nivelSheet = ss.getSheetByName(nombreNivel);
     
-    // Verificar si la fila está completamente vacía
-    if (!row || row.every(cell => !cell)) continue;
+    if (!nivelSheet) {
+      // Si no existe la pestaña, simplemente continuar con la siguiente
+      return;
+    }
     
-    // Procesar cada nivel
-    niveles.forEach(nivelConfig => {
-      const numero = row[nivelConfig.colNumero];
-      const nombre = row[nivelConfig.colNombre];
-      const apellidos = row[nivelConfig.colApellidos];
-      const colegio = row[nivelConfig.colColegio];
+    const data = nivelSheet.getDataRange().getValues();
+    
+    // Empezar desde la fila 2 (índice 1) para saltar encabezados
+    for (let i = 1; i < data.length; i++) {
+      const row = data[i];
       
-      // Validar que tengamos al menos nombre, apellidos y colegio
-      if (!nombre || !apellidos || !colegio) return;
+      // Verificar si la fila está completamente vacía
+      if (!row || row.every(cell => !cell)) continue;
+      
+      const nivel = row[0];      // Columna A (Nivel) - aunque ya sabemos el nivel por la pestaña
+      const numero = row[1];     // Columna B (No.)
+      const nombreCompleto = row[2]; // Columna C (Nombre completo)
+      const colegio = row[3];    // Columna D (Colegio)
+      
+      // Validar que tengamos al menos nombre completo y colegio
+      if (!nombreCompleto || !colegio) continue;
       
       // Convertir a string y limpiar espacios
-      const nombreStr = String(nombre).trim();
-      const apellidosStr = String(apellidos).trim();
+      const nombreStr = String(nombreCompleto).trim();
       const colegioStr = String(colegio).trim();
       
       // Si después de limpiar están vacíos, saltar
-      if (!nombreStr || !apellidosStr || !colegioStr) return;
+      if (!nombreStr || !colegioStr) continue;
       
       // Encontrar el nombre correcto del colegio
       const colegioNormalizado = encontrarNombreColegio(colegioStr);
-      
-      // Crear nombre completo
-      const nombreCompleto = `${nombreStr} ${apellidosStr}`.trim();
       
       // Si el colegio no existe en nuestro objeto, crearlo
       if (!colegiosPorNombre[colegioNormalizado]) {
@@ -127,9 +114,9 @@ function doGet(e) {
       }
       
       // Agregar el participante al nivel correspondiente
-      colegiosPorNombre[colegioNormalizado].niveles[nivelConfig.nombre].push(nombreCompleto);
-    });
-  }
+      colegiosPorNombre[colegioNormalizado].niveles[nombreNivel].push(nombreStr);
+    }
+  });
   
   // Crear objeto final usando los códigos de la pestaña Códigos
   const colegiosConCodigo = {};
